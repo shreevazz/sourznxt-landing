@@ -1,0 +1,925 @@
+/* --- Dark Cyber-Eco Design Token Variables --- */
+:root {
+    --bg-main: #090d10;        /* Deep, premium terminal black */
+    --bg-card: #141b22;        /* Dark charcoal slate for cards and surfaces */
+    --bg-card-hover: #1b242e;  /* Slightly lighter slate to show background shift */
+    --primary-neon: #00FF87;   /* High-visibility Neon Mint for primary actions and glow */
+    --primary-hover: #00e676;  /* Slightly deeper neon for tactile press states */
+    --brand-forest: #047857;   /* Emerald green for muted accents */
+    --text-pure: #ffffff;      /* Stark white for core headings */
+    --text-muted: #94a3b8;     /* Muted silver-grey for readable body copy */
+    --border-color: #222f3d;   /* Subdued slate border line to separate elements subtly */
+    --font-stack: 'Inter', sans-serif;
+    
+    /* Pure CSS Neon Glow Effect Drop-Shadow */
+    --neon-glow: 0 0 20px rgba(0, 255, 135, 0.25), 0 0 40px rgba(0, 255, 135, 0.1);
+}
+
+/* --- Global Resets & Layout Rules --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--text-muted);
+    background-color: var(--bg-main); /* Flips entire site to premium dark mode */
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+}
+
+/* --- Navigation Bar Layout --- */
+.navbar {
+    height: 80px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    background: rgba(9, 13, 16, 0.85); /* Translucent dark glass matching background */
+    backdrop-filter: blur(16px); 
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.navbar-container {
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--text-pure);
+}
+
+.logo span {
+    color: var(--primary-neon); /* Brand accent pops in bright neon green */
+    text-shadow: 0 0 10px rgba(0, 255, 135, 0.3);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-neon);
+}
+
+/* --- Desktop Hero Layout --- */
+.hero {
+    padding: 100px 0 140px 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr; 
+    gap: 5rem;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(0, 255, 135, 0.1); /* Subtle dark container with neon green tint */
+    color: var(--primary-neon);            
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(0, 255, 135, 0.2);
+}
+
+h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    color: var(--text-pure);
+}
+
+.highlight {
+    color: var(--primary-neon);
+    text-shadow: 0 0 15px rgba(0, 255, 135, 0.2);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* --- UI Component Buttons --- */
+.btn-primary {
+    background-color: var(--primary-neon);
+    color: #000000; /* High contrast black text on neon background looks incredibly crisp */
+    border: none;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: var(--neon-glow); /* Button glows on hover */
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-neon);
+    border: 2px solid var(--primary-neon);
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(0, 255, 135, 0.05);
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.15);
+}
+
+.btn-large {
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+}
+
+/* --- Interactive Visual Dashboard Mockup --- */
+.dashboard-mockup {
+    background-color: var(--bg-card); 
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 40px 80px -15px rgba(0, 0, 0, 0.5); 
+    position: relative;
+    animation: floatingCanvas 6s ease-in-out infinite;
+}
+
+.mockup-header {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1rem;
+}
+
+.mockup-header .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #334155; 
+}
+
+.mockup-body {
+    background-color: var(--bg-main);
+    height: 360px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+    justify-content: space-around;
+}
+
+.bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.5rem;
+    width: 100%;
+    height: 100%;
+}
+
+.bar {
+    width: 100%;
+    background-color: #1e293b;
+    border-radius: 6px 6px 0 0;
+    transition: all 0.3s;
+}
+
+.bar:hover {
+    background-color: var(--primary-neon);
+    box-shadow: 0 0 15px rgba(0, 255, 135, 0.4);
+}
+
+.floating-metric {
+    position: absolute;
+    bottom: 30px;
+    left: -40px;
+    background-color: var(--bg-card);
+    padding: 1.25rem 1.75rem;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+}
+
+.metric-title {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--primary-neon);
+}
+
+/* --- Partner Cards Section --- */
+.partners-bar {
+    padding: 5rem 0;
+    background-color: var(--bg-main); 
+    border-bottom: 1px solid var(--border-color);
+}
+
+.partners-title {
+    text-align: center;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.partner-card {
+    background-color: var(--bg-card); /* Charcoal card background */
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.partner-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    opacity: 0.6;
+    transition: all 0.25s ease;
+}
+
+/* Partner Card Neon Glow Hover Mechanics */
+.partner-card:hover {
+    transform: translateY(-4px);
+    background-color: var(--bg-card-hover);
+    border-color: var(--primary-neon); 
+    box-shadow: var(--neon-glow); /* Emits the neon mint green aura */
+}
+
+.partner-card:hover .partner-logo {
+    opacity: 1;
+    color: var(--primary-neon); 
+}
+
+/* --- Core Solutions Section --- */
+.solutions-section {
+    padding: 120px 0;
+    background-color: var(--bg-main);
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 5rem auto;
+}
+
+.section-subtitle {
+    display: block;
+    color: var(--primary-neon);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--text-pure);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+}
+
+.section-header p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.solution-card {
+    background-color: var(--bg-card); /* Charcoal card background */
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 3rem 2.5rem;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.solution-icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    background-color: var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    transition: all 0.25s ease;
+}
+
+.solution-icon-box .icon {
+    font-size: 1.75rem;
+}
+
+.solution-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    margin-bottom: 1rem;
+    transition: color 0.25s ease;
+}
+
+.solution-card p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    flex-grow: 1;
+}
+
+.card-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--text-pure);
+    font-size: 0.95rem;
+}
+
+.card-link .arrow {
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Solutions Card Neon Glow Hover Mechanics */
+.solution-card:hover {
+    transform: translateY(-8px);
+    background-color: var(--bg-card-hover);
+    border-color: var(--primary-neon);
+    box-shadow: var(--neon-glow); /* Emits the matching neon aura */
+}
+
+.solution-card:hover .solution-icon-box {
+    background-color: var(--primary-neon);
+}
+
+.solution-card:hover h3 {
+    color: var(--primary-neon);
+}
+
+.solution-card:hover .card-link .arrow {
+    transform: translateX(6px);
+    color: var(--primary-neon);
+}
+
+.solution-card:hover .card-link span {
+    color: var(--primary-neon);
+}
+
+/* --- Hardware Acceleration Keyframes --- */
+@keyframes floatingCanvas {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Interactive Feature Section --- */
+.feature-detailed {
+    padding: 100px 0 140px 0;
+    background-color: var(--bg-main);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.feature-grid-detailed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+/* Left Content Column Styling */
+.feature-label {
+    display: inline-block;
+    color: var(--primary-neon);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+}
+
+.feature-text-block h2 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--text-pure);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+}
+
+.feature-text-block p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.feature-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.feature-bullets li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.bullet-icon {
+    font-size: 1.25rem;
+    background-color: var(--bg-card);
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.feature-bullets strong {
+    color: var(--text-pure);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* Right Visual Terminal Box Styling */
+.terminal-container {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.terminal-container:hover {
+    border-color: rgba(0, 255, 135, 0.3);
+    box-shadow: 0 30px 60px -20px rgba(0, 255, 135, 0.05);
+}
+
+.terminal-header {
+    background-color: #0b1116;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.t-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #222f3d;
+}
+
+.terminal-title {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.terminal-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #090d10;
+}
+
+/* Individual Data Row Configurations */
+.audit-row {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.row-status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 100px;
+}
+
+.status-tag {
+    font-family: monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.row-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.info-batch {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--text-pure);
+    font-weight: 600;
+}
+
+.info-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+}
+
+.row-metric {
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* Variant State 1: Active Passed Node */
+.audit-row.passed .status-tag {
+    background-color: rgba(0, 255, 135, 0.1);
+    color: var(--primary-neon);
+}
+.audit-row.passed .row-metric {
+    color: var(--primary-neon);
+}
+.audit-row.passed .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--primary-neon);
+    box-shadow: 0 0 8px var(--primary-neon);
+}
+
+/* Variant State 2: Active Processing Node */
+.audit-row.processing .status-tag {
+    background-color: rgba(250, 204, 21, 0.1);
+    color: #facc15; /* Warning yellow */
+}
+.audit-row.processing .row-metric {
+    color: #facc15;
+}
+.audit-row.processing .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #facc15;
+    animation: terminalPulse 1.5s ease-in-out infinite;
+}
+
+/* Variant State 3: Dormant/Queue Node */
+.audit-row.holding {
+    opacity: 0.4;
+}
+.audit-row.holding .status-tag {
+    background-color: rgba(148, 163, 184, 0.1);
+    color: var(--text-muted);
+}
+
+/* Real-time neon pulse loop for processing elements */
+@keyframes terminalPulse {
+    0% { transform: scale(0.9); opacity: 0.4; box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.4); }
+    50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 10px 4px rgba(250, 204, 21, 0.2); }
+    100% { transform: scale(0.9); opacity: 0.4; box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+}
+
+/* --- Conversion CTA Section --- */
+.cta-section {
+    padding: 80px 0 120px 0;
+    background-color: var(--bg-main);
+}
+
+.cta-glow-box {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 5rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    /* Creating a structural depth drop-shadow to make the container feel anchored */
+    box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.8);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Subtle accent background glow directly behind the text content */
+.cta-glow-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(0, 255, 135, 0.03) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.cta-glow-box:hover {
+    border-color: rgba(0, 255, 135, 0.4);
+    box-shadow: 0 40px 100px -30px rgba(0, 255, 135, 0.04), var(--neon-glow);
+}
+
+.cta-glow-box h2 {
+    font-size: 3.25rem;
+    font-weight: 800;
+    color: var(--text-pure);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+}
+
+.cta-glow-box p {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 3rem auto;
+    line-height: 1.6;
+}
+
+/* Form Inline Flex Alignment */
+.cta-form-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 540px;
+    margin: 0 auto 1.5rem auto;
+}
+
+.cta-input {
+    flex-grow: 1;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0 1.5rem;
+    color: var(--text-pure);
+    font-family: var(--font-stack);
+    font-size: 1rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+/* Smooth input highlight focus ring mechanics */
+.cta-input:focus {
+    outline: none;
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 10px rgba(0, 255, 135, 0.15);
+    background-color: #0c1318;
+}
+
+.cta-subtext {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+/* --- Global Enterprise Footer Section --- */
+.main-footer {
+    background-color: #05080a; /* Slightly darker than main body for architectural grounding */
+    padding: 80px 0 60px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 4rem;
+}
+
+.footer-brand-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-tagline {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 1.5rem 0 3rem 0;
+    max-width: 320px;
+}
+
+.copyright {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    opacity: 0.5;
+}
+
+.footer-links-col h4 {
+    color: var(--text-pure);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+}
+
+.footer-links-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-links-col a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: color 0.2s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.footer-links-col a:hover {
+    color: var(--primary-neon);
+    transform: translateX(2px);
+}
+
+/* Forces the navigation link button text to stay high-contrast black */
+.nav-links .nav-auth-btn {
+    color: #000000 !important;
+    text-decoration: none !important;
+    font-weight: 700 !important;
+}
+
+/* Ensures it stays black even when hovered or active */
+.nav-links .nav-auth-btn:hover,
+.nav-links .nav-auth-btn:focus,
+.nav-links .nav-auth-btn:active {
+    color: #000000 !important;
+}
+
+/* Modal Overlay Background */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); /* Smooth dark background blur */
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Active Class to Show Modal */
+.modal-overlay.active {
+    display: flex;
+}
+
+/* Modal Content Box */
+.modal-content {
+    background: #0d1117; /* Dark theme card */
+    border: 2px solid #00ff66; /* Neon eco accent border */
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0, 255, 102, 0.2);
+}
+
+/* Close Button */
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #8b949e;
+    font-size: 28px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-modal-btn:hover {
+    color: #00ff66;
+}
+
+/* Form Styles */
+.modal-title {
+    color: #ffffff;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    color: #8b949e;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    color: #ffffff;
+}
+.form-group input:focus {
+    border-color: #00ff66;
+    outline: none;
+}
+.modal-submit-btn {
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#auth-message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+}
